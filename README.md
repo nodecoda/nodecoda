@@ -10,6 +10,7 @@
 
 ![Open to Work](https://img.shields.io/badge/Open%20to%20Work-Compiler%20%2F%20LLVM%20Backend-2ea44f?style=flat-square)
 [![Zhihu](https://img.shields.io/badge/Zhihu-gisel%20%E8%AE%BE%E8%AE%A1%E8%AE%BA%E8%AF%81-0084FF?style=flat-square&logo=zhihu&logoColor=white)](https://zhuanlan.zhihu.com/p/2102431370098298974)
+[![Email](https://img.shields.io/badge/Email-wofulena35%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:wofulena35@gmail.com)
 
 </div>
 
@@ -136,9 +137,9 @@ docker run --rm ghcr.io/nodecoda/gisel:latest gisel demo
 
 - GitHub：[@nodecoda](https://github.com/nodecoda)
 - 知乎：[gisel 设计论证](https://zhuanlan.zhihu.com/p/2102431370098298974)
-- Email / 简历：可私信获取
+- Email：[wofulena35@gmail.com](mailto:wofulena35@gmail.com)（简历可邮件索取）
 
-如果你们的团队在做 LLVM 后端、DSL 或开发者工具，欢迎通过 GitHub 或知乎联系。
+如果你们的团队在做 LLVM 后端、DSL 或开发者工具，欢迎通过邮件、GitHub 或知乎联系。
 
 ---
 
@@ -152,6 +153,6 @@ Compiler engineer focused on LLVM backends and DSLs. I build small, verifiable t
 - **ncoda** — runnable DSL with a platform-free IR and runtime.
 - **ph-dsl** — compiler and Playwright runtime for declarative browser extraction.
 
-Open to compiler / LLVM backend / DSL roles. Reach me via GitHub or Zhihu.
+Open to compiler / LLVM backend / DSL roles. Reach me at [wofulena35@gmail.com](mailto:wofulena35@gmail.com).
 
 <sub>Last updated: 2026-12 · 项目均为个人开源项目，非 LLVM 官方项目。</sub>
