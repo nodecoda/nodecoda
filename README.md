@@ -1,14 +1,14 @@
 <div align="center">
 
-# nodecoda
+# ncoda
 
 **编译器 / LLVM 后端 / DSL 工程师 · 求职中**
 
 我把 LLVM 里靠约定维持的东西，拆成可验证的语言、工具和差分测试。
 
+<sub>GitHub handle: [@nodecoda](https://github.com/nodecoda)</sub>
+
 ![Open to Work](https://img.shields.io/badge/Open%20to%20Work-Compiler%20%2F%20LLVM%20Backend-2ea44f?style=flat-square)
-[![Email](https://img.shields.io/badge/Email-you%40example.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:you@example.com)
-[![Resume](https://img.shields.io/badge/Resume-PDF-0A66C2?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://example.com/resume.pdf)
 [![Zhihu](https://img.shields.io/badge/Zhihu-gisel%20%E8%AE%BE%E8%AE%A1%E8%AE%BA%E8%AF%81-0084FF?style=flat-square&logo=zhihu&logoColor=white)](https://zhuanlan.zhihu.com/p/2102431370098298974)
 
 </div>
@@ -18,7 +18,6 @@
 - **方向**：编译器工程师 / LLVM 后端 / DSL 与开发者工具
 - **地点**：`深圳/上海` · 可远程
 - **到岗**：`随时`
-- **简历**：`<简历链接>`（可替换为 PDF）
 
 > 一句话：我不是在简历里写“熟悉 LLVM”，而是把 TableGen、GlobalISel、调度模型拆开，用可复现的差分测试证明实现等价。
 
@@ -26,17 +25,24 @@
 
 > **By the numbers**：3014 条 x86 legalizer 查询 · 14 个 RISC-V 调度模型记录级等价 · 330 个 JSON 输出与 `llvm-tblgen` 字节级一致。
 
-| 项目 | 一句话 | 硬证据 | 栈 |
-|---|---|---|---|
-| **[gisel](https://github.com/nodecoda/gisel)** | GlobalISel legalizer 规则 DSL + 工具链，不依赖 `llvm-tblgen` | 9 个 corpus；x86 3014 条查询；X86/AArch64/RISC-V 双向 A/B | Python / C++ |
-| **[ssdl](https://github.com/nodecoda/ssdl)** | 调度与子目标描述 DSL，records 是一等产物 | 14 个 RISC-V 调度模型记录级等价；164/164 checks | Python |
-| **[tablegen-go](https://github.com/nodecoda/tablegen-go)** | 零依赖 Go 重写 LLVM TableGen 语言核心与 record 后端 | 385 个在范围用例；330 个 JSON 输出与 `llvm-tblgen` 字节级一致；AArch64/ARM/X86 的 records/JSON 均一致 | Go |
-| **[ncoda](https://github.com/nodecoda/ncoda)** | 可运行 DSL：前端 → `ncoda-ir/v1` → 无平台运行时 | L1/L2 分层；174 个 capability headers；插件 JSON-RPC | Go |
-| **[ph-dsl](https://github.com/nodecoda/ph-dsl)** | 浏览器抽取 DSL：编译到验证 IR，Playwright 执行 | 解析 / 名称解析 / 类型检查 / IR；`check` / `fmt` / `run` | Python |
+| 项目 | 是什么 / 硬证据 |
+|---|---|
+| **[gisel](https://github.com/nodecoda/gisel)** | GlobalISel legalizer 规则 DSL + 工具链，不依赖 `llvm-tblgen`（Python / C++）<br>9 个 corpus · x86 3014 条查询 · X86/AArch64/RISC-V 双向 A/B |
+| **[ssdl](https://github.com/nodecoda/ssdl)** | 调度与子目标描述 DSL，records 是一等产物（Python）<br>14 个 RISC-V 调度模型记录级等价 · 164/164 checks |
+| **[tablegen-go](https://github.com/nodecoda/tablegen-go)** | 零依赖 Go 重写 LLVM TableGen 语言核心与 record 后端（Go）<br>385 个在范围用例 · 330 个 JSON 输出与 `llvm-tblgen` 字节级一致 · AArch64/ARM/X86 的 records/JSON 均一致 |
+| **[ncoda](https://github.com/nodecoda/ncoda)** | 可运行 DSL：前端 → `ncoda-ir/v1` → 无平台运行时（Go）<br>L1/L2 分层 · 174 个 capability headers · 插件 JSON-RPC |
+| **[ph-dsl](https://github.com/nodecoda/ph-dsl)** | 浏览器抽取 DSL：编译到验证 IR，Playwright 执行（Python）<br>解析 / 名称解析 / 类型检查 / IR · `check` / `fmt` / `run` |
 
 > 以上均为个人开源项目，不是 LLVM 官方项目。
 
-## 能力映射
+### 5 分钟验证
+
+```bash
+docker run --rm ghcr.io/nodecoda/gisel:latest gisel demo
+```
+
+<details>
+<summary><b>岗位匹配</b> — LLVM 后端 / 编译器前端 / DSL / 测试</summary>
 
 | 岗位关注点 | 对应证据 |
 |---|---|
@@ -45,6 +51,8 @@
 | **DSL 设计** | `ssdl`（surface + semantic IR）、`ncoda`（L1/L2 分层）、`gisel`（规则语言） |
 | **正确性与测试** | 以 LLVM 为 oracle 的差分测试、字节级对拍、A/B harness、golden / frozen artifacts、CI gate |
 | **工程落地** | Go / Python / C++、CLI、Docker、插件协议、可复现构建与文档 |
+
+</details>
 
 ## 项目细节
 
@@ -122,16 +130,15 @@
 - 编译器 / LLVM 后端团队：真实 target、legalizer、调度模型、代码生成、工具链。
 - DSL / 开发者工具团队：需要语言设计 + 编译器前端 + 工程落地的人。
 - 全职；也接受先以开源贡献或试用项目开始。
-- 地点 `<城市>`，可远程。
+- 地点 深圳/上海，可远程。
 
 ## 联系
 
 - GitHub：[@nodecoda](https://github.com/nodecoda)
-- Email：`you@example.com`
 - 知乎：[gisel 设计论证](https://zhuanlan.zhihu.com/p/2102431370098298974)
-- 简历：`<简历链接>`
+- Email / 简历：可私信获取
 
-如果你们的团队在做 LLVM 后端、DSL 或开发者工具，欢迎直接发邮件。
+如果你们的团队在做 LLVM 后端、DSL 或开发者工具，欢迎通过 GitHub 或知乎联系。
 
 ---
 
@@ -145,6 +152,6 @@ Compiler engineer focused on LLVM backends and DSLs. I build small, verifiable t
 - **ncoda** — runnable DSL with a platform-free IR and runtime.
 - **ph-dsl** — compiler and Playwright runtime for declarative browser extraction.
 
-Open to compiler / LLVM backend / DSL roles. `you@example.com`
+Open to compiler / LLVM backend / DSL roles. Reach me via GitHub or Zhihu.
 
 <sub>Last updated: 2026-12 · 项目均为个人开源项目，非 LLVM 官方项目。</sub>
